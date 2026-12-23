@@ -70,7 +70,7 @@ public class Locker {
 
     @Override
     public String toString() {
-        String text = "locker " + number + " (" + size + " l): ";
+        String text = "Locker " + number + " (" + size + " l): ";
         if (isFree()) {
             return text + "free";
         }
