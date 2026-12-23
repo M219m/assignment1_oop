@@ -99,14 +99,14 @@ classDiagram
         -parseNumber(String text, String what)$ int
     }
     LockerRoom "1" o-- "0..*" Locker : holds
-    Locker "1" --> "0..1" Student : owner
+    Locker "0..1" --> "0..1" Student : owner
     Main ..> LockerRoom : uses
     Main ..> Student : creates
 ```
 
 (Student and Locker also have public constants `MIN_SIZE = 1`, `MAX_SIZE = 100`.)
 
-## Task 5 — tests (lockers 10 20 20 30 50 80, each test on new lockers)
+## Task 5 — tests (lockers 10 20 20 30 50 80, tests 1-11, 13, 14 in one session)
 
 | # | Input | Expected | Actual | Result |
 |---|-------|----------|--------|--------|
@@ -117,7 +117,7 @@ classDiagram
 | 5 | `put W 100` | Error: no free locker for W | Error: no free locker for W | PASS |
 | 6 | `put Erlan 120` | Error: a bag must have 1-100 l | Error: a bag must have 1-100 l | PASS |
 | 7 | `put Z 0` | Error: a bag must have 1-100 l | Error: a bag must have 1-100 l | PASS |
-| 8 | `put X abc` | Error: a bag size must be a number… | Error: a bag size must be a number, not "abc" | PASS |
+| 8 | `put X abc` | Error: a bag size must be a number, not "abc" | Error: a bag size must be a number, not "abc" | PASS |
 | 9 | `put Y` | Error: usage: put NAME SIZE | Error: usage: put NAME SIZE | PASS |
 | 10 | `put Aliya 15`, `put Aliya 5` | Error: Aliya already has a locker | Error: Aliya already has a locker | PASS |
 | 11 | `take Bob` | Error: Bob has no locker | Error: Bob has no locker | PASS |
