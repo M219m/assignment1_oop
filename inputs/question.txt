@@ -1,0 +1,7 @@
+2
+20 30
+put A 15
+put B 18
+take A
+put C 25
+exit

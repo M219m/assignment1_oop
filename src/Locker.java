@@ -1,0 +1,86 @@
+public class Locker {
+    public static final int MIN_SIZE = 1;
+    public static final int MAX_SIZE = 100;
+
+    private int number;
+    private int size;
+    private Student owner;
+
+    public Locker(int number, int size) {
+        if (number < 1) {
+            throw new IllegalArgumentException("a locker number must be positive");
+        }
+        if (size < MIN_SIZE || size > MAX_SIZE) {
+            throw new IllegalArgumentException("a locker size must be " + MIN_SIZE + "-" + MAX_SIZE);
+        }
+        this.number = number;
+        this.size = size;
+        this.owner = null;
+    }
+
+    public boolean isFree() {
+        return owner == null;
+    }
+
+    public boolean fits(Student student) {
+        return isFree() && student.getBagSize() <= size;
+    }
+
+    public void put(Student student) {
+        if (student == null) {
+            throw new IllegalArgumentException("no student");
+        }
+        if (!isFree()) {
+            throw new IllegalStateException("locker " + number + " is not free");
+        }
+        if (student.getBagSize() > size) {
+            throw new IllegalArgumentException("the bag of " + student.getName()
+                    + " does not fit into locker " + number);
+        }
+        owner = student;
+    }
+
+    public Student take() {
+        if (isFree()) {
+            throw new IllegalStateException("locker " + number + " is already free");
+        }
+        Student student = owner;
+        owner = null;
+        return student;
+    }
+
+    public int getEmptySpace() {
+        if (isFree()) {
+            return size;
+        }
+        return size - owner.getBagSize();
+    }
+
+    public int getNumber() {
+        return number;
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    public Student getOwner() {
+        return owner;
+    }
+
+    @Override
+    public String toString() {
+        String text = "locker " + number + " (" + size + " l): ";
+        if (isFree()) {
+            return text + "free";
+        }
+        return text + owner.getName() + ", bag " + owner.getBagSize() + " l";
+    }
+
+    public String toReportString() {
+        if (isFree()) {
+            return toString();
+        }
+        return toString() + ", empty " + getEmptySpace() + " l";
+    }
+}

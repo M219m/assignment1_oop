@@ -1,0 +1,16 @@
+6
+10 20 20 30 50 80
+put Aliya 20
+put Dias 30
+put U 1
+put V 80
+put W 100
+put Erlan 120
+put Z 0
+put X abc
+put Y
+put Aliya 15
+take Bob
+foo
+day 12a
+exit

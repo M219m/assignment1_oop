@@ -1,0 +1,9 @@
+6
+10 20 20 30 50 80
+put Aliya 15
+put Dias 25
+put Erlan 18
+where Dias
+where Bob
+report
+exit
