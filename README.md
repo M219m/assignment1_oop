@@ -104,7 +104,7 @@ classDiagram
     Main ..> Student : creates
 ```
 
-(Student and Locker also have public constants `MIN_SIZE = 1`, `MAX_SIZE = 100`.)
+(Student and Locker also have private constants `MIN_SIZE = 1`, `MAX_SIZE = 100`.)
 
 ## Task 5 — tests (lockers 10 20 20 30 50 80, tests 1-11, 13, 14 in one session)
 
