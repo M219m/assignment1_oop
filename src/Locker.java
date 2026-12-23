@@ -1,6 +1,6 @@
 public class Locker {
-    public static final int MIN_SIZE = 1;
-    public static final int MAX_SIZE = 100;
+    private static final int MIN_SIZE = 1;
+    private static final int MAX_SIZE = 100;
 
     private int number;
     private int size;
